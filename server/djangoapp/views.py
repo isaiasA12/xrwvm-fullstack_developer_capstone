@@ -95,10 +95,10 @@ def add_review(request):
         data = json.loads(request.body)
         try:
             post_review(data)
-            return JsonResponse({"status": 200}) # noqa: E501
+            return JsonResponse({"status": 200})  # noqa: E501
         except Exception:
             return JsonResponse({"status": 401, "message": "Error in posting review"})
-    return JsonResponse({"status": 403, "message": "Unauthorized"})
+    return JsonResponse({"status": 403, "message": "Unauthorized"})  # noqa: E501
 
 
 # ---------- Cars ----------
@@ -107,7 +107,7 @@ def get_cars(request):
     from .models import CarMake, CarModel
     if CarMake.objects.count() == 0:
         from .populate import initiate
-        initiate() # noqa: E501
+        initiate()  # noqa: E501
     car_models = CarModel.objects.select_related('car_make')
-    cars = [{"CarModel": cm.name, "CarMake": cm.car_make.name} for cm in car_models]
+    cars = [{"CarModel": cm.name, "CarMake": cm.car_make.name} for cm in car_models]  # noqa: E501
     return JsonResponse({"CarModels": cars})
