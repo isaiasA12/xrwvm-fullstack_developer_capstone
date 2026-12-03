@@ -42,8 +42,7 @@ def registration(request):
     email = data['email']
 
     if User.objects.filter(username=username).exists():
-        return JsonResponse({"userName": username,
-        "error": "Already Registered"})
+        return JsonResponse({"userName": username, "error": "Already Registered"})  # noqa: E501
 
     user = User.objects.create_user(
         username=username,
@@ -85,7 +84,7 @@ def get_dealer_reviews(request, dealer_id):
                 response = analyze_review_sentiments(review_detail['review'])
                 review_detail['sentiment'] = response.get('sentiment',
                 'neutral')
-        return JsonResponse({"status": 200, "reviews": reviews})
+        return JsonResponse({"status": 200, "reviews": reviews})  # noqa: E501
     return JsonResponse({"status": 400, "message": "Bad Request"})
 
 
