@@ -42,7 +42,8 @@ def registration(request):
     email = data['email']
 
     if User.objects.filter(username=username).exists():
-        return JsonResponse({"userName": username, "error": "Already Registered"})
+        return JsonResponse({"userName": username,
+        "error": "Already Registered"})
 
     user = User.objects.create_user(
         username=username,
@@ -82,7 +83,8 @@ def get_dealer_reviews(request, dealer_id):
         if reviews:
             for review_detail in reviews:
                 response = analyze_review_sentiments(review_detail['review'])
-                review_detail['sentiment'] = response.get('sentiment', 'neutral')
+                review_detail['sentiment'] = response.get('sentiment',
+                'neutral')
         return JsonResponse({"status": 200, "reviews": reviews})
     return JsonResponse({"status": 400, "message": "Bad Request"})
 
@@ -93,7 +95,7 @@ def add_review(request):
         data = json.loads(request.body)
         try:
             post_review(data)
-            return JsonResponse({"status": 200})
+            return JsonResponse({"status": 200}) # noqa: E501
         except Exception:
             return JsonResponse({"status": 401, "message": "Error in posting review"})
     return JsonResponse({"status": 403, "message": "Unauthorized"})
@@ -105,7 +107,7 @@ def get_cars(request):
     from .models import CarMake, CarModel
     if CarMake.objects.count() == 0:
         from .populate import initiate
-        initiate()
+        initiate() # noqa: E501
     car_models = CarModel.objects.select_related('car_make')
     cars = [{"CarModel": cm.name, "CarMake": cm.car_make.name} for cm in car_models]
     return JsonResponse({"CarModels": cars})
